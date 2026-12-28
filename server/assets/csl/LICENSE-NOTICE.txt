@@ -1,0 +1,1 @@
+Bundled CSL styles and locale files originate from the Citation Style Language project (https://citationstyles.org/), licensed under CC BY-SA 3.0. Extracted via postext-citeproc distribution.

@@ -1,0 +1,42 @@
+appId: cn.lantai.workbench
+productName: 兰台
+copyright: Copyright © 2026 smmt543345
+asar: false
+npmRebuild: false
+directories:
+  output: release
+  buildResources: assets
+files:
+  - dist-electron/**
+  - electron/**
+  - package.json
+extraResources:
+  - from: dist/client
+    to: client
+  - from: plugins
+    to: plugins
+  - from: sdk/python
+    to: sdk/python
+  - from: server/assets/csl
+    to: csl
+  - from: assets/lantai.ico
+    to: icon.ico
+win:
+  icon: assets/lantai.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 兰台
+  artifactName: Lantai-Setup-${version}.${ext}
+portable:
+  artifactName: Lantai-Portable-${version}.${ext}

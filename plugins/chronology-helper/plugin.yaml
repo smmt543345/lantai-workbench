@@ -1,0 +1,22 @@
+id: com.hw.sample-chronology
+name: 纪年与未核验助手（示例）
+version: 0.1.0
+description: 纯本地规则提取选中文字中的纪年与时间词生成待核证词提案，并通过宿主只读接口统计未核验摘录
+runtime: python-sidecar
+entry: main.py
+defaultEnabled: true
+permissions:
+  projectRead: ['excerpts', 'sources']
+  projectWrite: []
+  network: []
+
+contributes:
+  commands:
+    - id: propose-from-selection
+      title: 提取纪年与时间词候选
+      contextTypes: ['selection', 'excerpt']
+      description: 纯本地规则，不上传文本；从选中文字找年号/公元/干支/时令表达，生成待核验证词提案
+    - id: audit-unreviewed
+      title: 统计未核验摘录（演示宿主读接口权限）
+      contextTypes: ['project']
+      description: 通过宿主只读接口统计未核验摘录，不写库

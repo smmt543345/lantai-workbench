@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-electron/
+release/
+data/
+*.log
+__pycache__/
+*.pyc
+.hwpkg
+test-results/
+*.lnk
+.tmp_*

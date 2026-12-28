@@ -1,0 +1,99 @@
+id: com.hw.source-checklists
+name: 史料核查清单与来源字段
+version: 0.1.0
+description: 六类常见文类的史料批判核查清单、信息来源距离与校勘备注扩展字段、材料编目导出模板
+runtime: declarative
+defaultEnabled: true
+permissions:
+  projectRead: []
+  projectWrite: []
+  network: []
+
+contributes:
+  customFields:
+    - key: information_proximity
+      label: 信息来源距离
+      appliesTo: item
+      type: enum
+      options: [亲历, 同时记录, 后人追述, 转引传闻, 不详]
+      default: 不详
+      description: 记录者与所述事件在时间和亲历性上的距离，辅助判断史料生成语境
+      showInCard: true
+    - key: excerpt_certainty_note
+      label: 字句校勘备注
+      appliesTo: excerpt
+      type: text
+      description: 记录异文、阙字、版刻误字或句读疑问的校勘说明
+      showInCard: false
+
+  checklists:
+    - id: checklist-zhengshi
+      title: 正史核查清单
+      appliesToGenre: [正史]
+      items:
+        - 核对本纪、列传、志书之间对同一事年的纪年与人名记载是否互有出入，并定位所用版本页码
+        - 辨析该段文字是否承袭自前代史书、实录或国史馆底本，避免把同源转抄当成独立互证
+        - 注意书法褒贬与避讳改字（如庙号追尊、缺笔、替字）对判断史家立场的干扰
+        - 检查列传叙事是否存在后见之明或将追赠官爵前置到事件发生之时
+    - id: checklist-zhaoling
+      title: 诏令核查清单
+      appliesToGenre: [诏令]
+      items:
+        - 区分诏令的颁布日期、到达地方日期与正式施行日期，三者未必相同
+        - 核对诏令文本来源（实录、会要、本集或出土文书），确认是否存在后世编录时的润饰或删节
+        - 检查颁诏机构与用印、官署署名是否符合当时的政治格局（如内禅、监国或权臣秉政时期）
+        - 比对不同文集或政书所收同一诏令的字句差异与删略段落
+    - id: checklist-zouyi
+      title: 奏议核查清单
+      appliesToGenre: [奏议]
+      items:
+        - 核实上奏人的现任官职与署衔时间与奏议所述事件时间是否吻合
+        - 区分奏议的“上奏原稿”“朝廷批答”与“刊入文集时的改定稿”三种文本状态
+        - 审视奏议中援引的数据、案例是否经过筛选以服务于建言，寻找反向案例
+        - 核查奏议是否实际送达或获批复，还是仅存于私人集部而未进入行政流程
+    - id: checklist-fangzhi
+      title: 方志核查清单
+      appliesToGenre: [方志]
+      items:
+        - 确认所据志书的纂修年代与版本（初刻、重修、续修或民国翻印本），警惕混用不同轮次修志文字
+        - 追溯志书征引的前志或档案出处，方志抄录前志不能作为后世新增事件的独立来源
+        - 核对乡里沿革、户口田赋数字的统计口径与辖区变动，避免跨时期直接比较
+        - 留意地方望族、官员籍贯相关条目中的乡贤溢美与攀附叙述
+    - id: checklist-beike
+      title: 碑刻核查清单
+      appliesToGenre: [碑刻]
+      items:
+        - 区分原刻、翻刻、重立、摹刻与清人集帖本，优先核对原石拓片或早期精拓
+        - 核对立碑年月与碑文所述事件的实际发生年月，留意追立、改葬或补刻情况
+        - 检查碑额、碑阴题名的官署、结衔与正史职官志是否相合，释读阙字须说明补字依据
+        - 结合出土地点、出土记录与流传著录链，排除伪刻或旧碑翻刻改题的可能
+    - id: checklist-xiandai-yanjiu
+      title: 现代研究核查清单
+      appliesToGenre: [现代研究]
+      items:
+        - 核查作者引用的原始史料页码是否准确，是否存在二次转引未核对原书的情况
+        - 区分作者的实证结论与理论推演部分，检验论据是否能独立支撑其因果判断
+        - 关注学术史脉络中的学派分歧与不同解释，避免把一家之言当成定论
+        - 核对译名、西文档案编号与原始出版信息，确认翻译未改变关键限定词含义
+
+  exportRecipes:
+    - id: source-catalog-card
+      title: 材料编目卡（Markdown）
+      target: sources
+      format: markdown
+      template: |
+        ## {{title}}{{#author}}（{{author}}）{{/author}}
+
+        - **文类**：{{genre}}
+        - **版本**：{{editionTitle}}{{#publisher}}，{{publisher}}{{/publisher}}{{#publishYear}}（{{publishYear}}）{{/publishYear}}
+        {{#editor}}- **整理/校点**：{{editor}}
+        {{/editor}}{{#archiveNo}}- **档号/索书号**：{{archiveNo}}
+        {{/archiveNo}}{{#label}}- **册/叶标签**：{{label}}
+        {{/label}}- **SHA-256**：`{{sha256}}`
+        {{#sourceUrl}}- **来源链接**：{{sourceUrl}}
+        {{/sourceUrl}}{{#tags}}#{{.}} {{/tags}}
+    - id: source-brief-list
+      title: 材料简目（单行文本）
+      target: sources
+      format: text
+      template: "{{publishYear}}｜{{title}}｜{{author}}｜{{genre}}｜{{editionTitle}}｜{{publisher}}"

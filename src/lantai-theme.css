@@ -1,0 +1,427 @@
+/* ═══════════════════════════════════════════════════════════════════
+   兰台 · 材质与空间层次主题（最后加载）
+   层级逻辑：暖石底布（低） → 下沉纸槽（内凹） → 中层纸案（微凸） → 瓷白卡片（高）
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --paper: #e5e0d4;
+  --paper-deep: #d8d1c2;
+  --panel: #fffdf8;
+  --panel-soft: #f2eee5;
+  --ink: #21261f;
+  --ink-soft: #3e453d;
+  --muted: #666d63;
+  --border: #d0c8b7;
+  --border-soft: #e4ded1;
+  --accent: #ae3f2f;
+  --accent-hover: #922f22;
+  --brass: #c8a45d;
+}
+
+body {
+  background-color: #e5e0d4;
+}
+
+/* 纸张纤维肌理（低透明噪点，不干扰文字） */
+.main-scroll:not(.reader-full) {
+  background-color: #e7e2d7;
+  background-image:
+    radial-gradient(ellipse at 48% 0%, rgba(255, 252, 244, 0.42) 0%, rgba(255, 252, 244, 0) 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.33 0 0 0 0 0.28 0 0 0 0 0.20 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── 顶栏：与更深的主背景拉开明度，形成悬空横梁 ── */
+.topbar {
+  background: rgba(247, 244, 236, 0.93);
+  border-bottom: 1px solid #cfc6b4;
+  box-shadow: 0 3px 12px -7px rgba(42, 34, 22, 0.2), inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+}
+.topbar-search .input {
+  background: #e6e0d3;
+  border: 1px solid #d6cebe;
+  box-shadow: inset 0 1px 3px rgba(58, 47, 30, 0.07);
+}
+.topbar-search .input:hover {
+  background: #e1dbcd;
+}
+.topbar-search .input:focus {
+  background: #fffdf8;
+  box-shadow: 0 0 0 3px rgba(174, 63, 47, 0.12);
+}
+
+.view-container {
+  max-width: 1500px;
+}
+
+/* ── 页面标题：加一道建筑阑线，明确标题区与内容区的分界 ── */
+.page-header {
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(118, 101, 73, 0.19);
+  margin-bottom: 20px;
+}
+.page-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f251e;
+  letter-spacing: 0.04em;
+}
+.page-header-sub {
+  color: #5f665c;
+  font-size: 12.5px;
+}
+
+/* ── 中层工具案与过滤条：比底布亮、比卡片略暗 ── */
+.toolbar {
+  background: rgba(246, 243, 235, 0.76);
+  border: 1px solid rgba(200, 190, 172, 0.72);
+  border-radius: 11px;
+  padding: 10px 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 2px 5px -4px rgba(40, 32, 20, 0.14);
+}
+.filter-panel {
+  background: #f5f2ea;
+  border-color: #d8d0bf;
+  box-shadow: inset 0 1px 2px rgba(50, 40, 25, 0.04), 0 1px 2px rgba(40, 32, 20, 0.04);
+}
+
+/* ── 上层瓷白卡片：明亮、带顶面高光与真投影，从底布上浮起 ── */
+.card,
+.panel,
+.ws-card {
+  background: linear-gradient(180deg, #fffefa 0%, #fcfaf3 100%);
+  border: 1px solid #d3cbb9;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(42, 34, 22, 0.07),
+    0 10px 24px -15px rgba(42, 34, 22, 0.22);
+}
+
+.source-grid {
+  gap: 18px;
+}
+.source-card {
+  padding: 19px 20px 15px;
+  border: 1px solid #d2c9b6;
+  background: linear-gradient(180deg, #fffefa 0%, #fbf8f0 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 1px 2px rgba(42, 34, 22, 0.07),
+    0 12px 26px -17px rgba(42, 34, 22, 0.26);
+}
+.source-card:hover {
+  transform: translateY(-2px);
+  border-color: #b9ae97;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 4px rgba(42, 34, 22, 0.06),
+    0 20px 34px -18px rgba(42, 34, 22, 0.3);
+}
+.source-card-title {
+  color: #1f261e;
+  font-weight: 700;
+}
+.source-author {
+  color: #697066;
+}
+
+/* 内凹纸槽（版本信息、哈希、元数据块）：与浮起卡片形成反向凹凸对比 */
+.source-edition {
+  background: #eee8dc !important;
+  border: 1px solid #dfd6c4 !important;
+  border-radius: 7px;
+  box-shadow:
+    inset 0 1px 3px rgba(60, 48, 28, 0.08),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.75);
+  color: #545b50 !important;
+  font-size: 12px;
+}
+.hash-code {
+  background: #ebe6da;
+  box-shadow: inset 0 1px 1px rgba(60, 48, 28, 0.06);
+  color: #767a70;
+}
+.source-card-footer {
+  border-top-color: #e3dccd;
+}
+.imp-meta-line {
+  font-size: 11px;
+  color: #7d786c;
+}
+
+/* 拖拽区做成中层半凹纸案 */
+.dropzone {
+  background-color: #f0ece2;
+  background-image: radial-gradient(rgba(110, 92, 62, 0.055) 0.8px, transparent 0.9px);
+  background-size: 12px 12px;
+  border: 1.5px dashed #bcb19c;
+  box-shadow: inset 0 2px 5px rgba(60, 47, 28, 0.045), 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.dropzone:hover,
+.dropzone.dragging {
+  background-color: #f6f1e7;
+  border-color: rgba(174, 63, 47, 0.55);
+}
+.queue-panel {
+  background: #fdfaf3;
+  border-color: #d6c2b6;
+  border-left: 4px solid var(--accent);
+  box-shadow: 0 8px 22px -16px rgba(80, 38, 28, 0.24), inset 0 1px 0 #fff;
+}
+
+/* ── 深檀漆侧栏 + 泥金细节 + 定制双色图标 ── */
+.sidebar {
+  background-color: #171d1a;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 0.92 0 0 0 0 0.78 0 0 0 0.022 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #1d2421 0%, #141a17 100%);
+  border-right: 1px solid #0e1311;
+  box-shadow: inset -1px 0 0 rgba(200, 164, 93, 0.17), 4px 0 18px -12px rgba(0, 0, 0, 0.5);
+  z-index: 35;
+}
+.sidebar-brand {
+  height: 72px;
+  padding: 0 16px;
+  gap: 12px;
+  border-bottom: 1px solid rgba(200, 164, 93, 0.15);
+  background: rgba(0, 0, 0, 0.1);
+}
+.brand-seal-svg {
+  filter: drop-shadow(0 4px 9px rgba(0, 0, 0, 0.42));
+}
+.brand-title {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: #f6efe1;
+  line-height: 1.1;
+  margin-top: -2px;
+}
+.brand-sub {
+  font-size: 8.5px;
+  letter-spacing: 0.24em;
+  color: #c6a86b;
+  margin-top: 5px;
+}
+
+.project-switcher {
+  margin: 15px 12px 8px;
+  background: #121815;
+  border: 1px solid rgba(200, 164, 93, 0.22);
+  border-radius: 10px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.project-switcher-top {
+  color: #b49f74;
+}
+.project-select-dark {
+  color: #f5eee1;
+}
+
+.nav-group-label {
+  color: #bfa672;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  font-weight: 500;
+  padding-left: 12px;
+  opacity: 0.88;
+}
+.nav-item {
+  min-height: 41px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  gap: 10px;
+  color: #d0d6cf;
+  font-size: 13px;
+}
+.nav-icon-slot {
+  width: 25px;
+  height: 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.nav-custom-icon,
+.nav-icon-slot > svg {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.38));
+  transition: transform 0.16s var(--ease);
+}
+.nav-item-text {
+  letter-spacing: 0.03em;
+}
+.nav-item:hover {
+  background: rgba(200, 164, 93, 0.075);
+  color: #fffaf0;
+}
+.nav-item:hover .nav-icon-slot > svg {
+  transform: translateY(-1px);
+}
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(174, 63, 47, 0.28) 0%, rgba(200, 164, 93, 0.11) 100%);
+  color: #fff8ec;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 224, 190, 0.08), 0 2px 8px -4px rgba(0, 0, 0, 0.4);
+}
+.nav-item.active .nav-icon-slot > svg {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+  transform: scale(1.05);
+}
+.nav-item.active::before {
+  background: #d8b46b;
+  width: 3px;
+  left: -10px;
+  top: 8px;
+  bottom: 8px;
+  border-radius: 0 3px 3px 0;
+  box-shadow: 0 0 6px rgba(216, 180, 107, 0.35);
+}
+
+.sidebar-backup {
+  background: rgba(200, 164, 93, 0.06);
+  border-color: rgba(200, 164, 93, 0.18);
+  color: #ded6c4;
+}
+.sidebar-backup:hover:not(:disabled) {
+  background: rgba(200, 164, 93, 0.13);
+  border-color: rgba(200, 164, 93, 0.32);
+}
+.sidebar-local-note {
+  color: #9e8f6e;
+}
+
+/* ── 兰台首页：更有纵深的书斋玄关 ── */
+.landing {
+  background-color: #e3ded1;
+  background-image:
+    radial-gradient(ellipse at 18% 12%, rgba(174, 63, 47, 0.07), transparent 38%),
+    radial-gradient(ellipse at 88% 86%, rgba(60, 80, 66, 0.08), transparent 42%),
+    linear-gradient(160deg, #ece7dc 0%, #e1dbcd 100%);
+}
+.landing-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.landing-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.landing-hero h2 {
+  color: #1d241d;
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.landing-card {
+  background: #fffdf8;
+  border: 1px solid #cec5b2;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 4px rgba(40, 32, 20, 0.06),
+    0 24px 48px -28px rgba(40, 32, 20, 0.34);
+}
+.template-card {
+  background: #f8f5ed;
+  border-color: #ded6c5;
+  box-shadow: inset 0 1px 2px rgba(55, 44, 28, 0.03);
+}
+.template-card.active {
+  background: #fffaf3;
+  border-color: rgba(174, 63, 47, 0.62);
+  box-shadow: 0 0 0 3px rgba(174, 63, 47, 0.1), 0 4px 12px -8px rgba(174, 63, 47, 0.25);
+}
+.recent-item {
+  background: #f3efe5;
+  border-color: #e0d8c7;
+}
+.recent-item:hover {
+  background: #faf5ea;
+  border-color: #c7bba3;
+}
+
+/* ── 泳道与卡片在更深底布上的层次 ── */
+.ws-lane {
+  border-width: 1px;
+  box-shadow: 0 4px 12px -10px rgba(40, 32, 20, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.ws-ev-card {
+  background: #fffdf9;
+  box-shadow: 0 1px 2px rgba(40, 32, 20, 0.07), 0 5px 12px -9px rgba(40, 32, 20, 0.18);
+}
+
+/* 阅读器纸页与舞台 */
+.rw-stage {
+  background-color: #e2ddd1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.22 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.rw-toolbar {
+  background: rgba(248, 245, 237, 0.96);
+  border-bottom-color: #cec5b3;
+  box-shadow: 0 3px 12px -8px rgba(40, 32, 20, 0.24);
+}
+.rw-pdf-page,
+.rw-plain-paper {
+  box-shadow: 0 2px 4px rgba(35, 30, 20, 0.08), 0 26px 50px -26px rgba(35, 30, 20, 0.34);
+}
+.rw-inspector {
+  background: #f4f1e8;
+  border-left-color: #d4ccba;
+}
+.rw-excerpt-card {
+  background: #fffdf8;
+  border-color: #dcd4c3;
+}
+
+/* 收紧投放带：让材料正文成为首屏主角 */
+.dropzone {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 11px 16px !important;
+  text-align: left !important;
+  margin-bottom: 14px !important;
+  background-color: #efeae0;
+  background-image: none;
+  border: 1px dashed #bdb29d !important;
+}
+.dropzone-icon {
+  width: 32px !important;
+  height: 32px !important;
+  margin: 0 !important;
+  flex-shrink: 0;
+  background: rgba(174, 63, 47, 0.08) !important;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.dropzone-title {
+  font-size: 13.5px !important;
+  white-space: nowrap;
+  font-family: var(--sans) !important;
+  font-weight: 600 !important;
+  color: var(--ink) !important;
+}
+.dropzone > .muted.small {
+  font-size: 11px;
+  flex: 1 1 360px;
+  min-width: 0;
+  color: #77796f !important;
+  line-height: 1.5;
+}
+
+/* 更细密的纸纹，避免云斑感 */
+.main-scroll:not(.reader-full) {
+  background-image:
+    radial-gradient(ellipse at 48% 0%, rgba(255, 252, 244, 0.38) 0%, rgba(255, 252, 244, 0) 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.98' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.33 0 0 0 0 0.28 0 0 0 0 0.20 0 0 0 0.032 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
