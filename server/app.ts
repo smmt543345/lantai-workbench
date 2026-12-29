@@ -37,7 +37,7 @@ export async function createWorkbenchApp(options: WorkbenchServerOptions = {}) {
   app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, brand: '兰台', name: 'historia-workbench', version: '0.2.0', node: process.version, localFirst: true });
+    res.json({ ok: true, brand: '兰台', name: 'historia-workbench', version: '0.2.1', node: process.version, localFirst: true });
   });
 
   app.use(createDomainRouter({ manager, kernel }));

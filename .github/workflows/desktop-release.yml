@@ -1,0 +1,52 @@
+name: Build Windows Desktop Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --include=dev
+
+      - name: Typecheck and build client
+        run: npm run build
+
+      - name: Run tests
+        run: npm test
+
+      - name: Bundle server for Electron
+        run: node scripts/bundle-server.mjs
+
+      - name: Build NSIS installer and portable app
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: node node_modules/electron-builder/cli.js --win --x64 --publish never -c electron-builder.yml
+
+      - name: Upload to GitHub Release (tag push only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          gh release view $env:GITHUB_REF_NAME --repo ${{ github.repository }} 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $env:GITHUB_REF_NAME --repo ${{ github.repository }} --generate-notes --title "兰台 Lantai $env:GITHUB_REF_NAME"
+          }
+          gh release upload $env:GITHUB_REF_NAME release/Lantai-Setup-*.exe release/Lantai-Portable-*.exe --clobber --repo ${{ github.repository }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

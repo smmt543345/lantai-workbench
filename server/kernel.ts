@@ -669,7 +669,8 @@ export class PluginKernel implements KernelApi {
       } catch (err) {
         sidecar.dispose();
         const e = err as Error & { status?: number };
-        const msg = `插件 sidecar 启动失败：${e.message}`;
+        const pyMissing = /ENOENT|not found|找不到/i.test(e.message);
+        const msg = `插件 sidecar 启动失败：${e.message}${pyMissing ? '（未检测到 Python 可执行程序：请安装 Python 3.10+ 并加入 PATH，或在「插件与扩展」中停用该 Python 插件；不影响其他核心功能）' : ''}`;
         this.manager.globalDb.prepare(`UPDATE plugins SET state='error', error=?, updated_at=? WHERE id=?`)
           .run(msg, nowIso(), pluginId);
         throw Object.assign(new Error(msg), { status: e.status && e.status >= 400 ? e.status : 502 });

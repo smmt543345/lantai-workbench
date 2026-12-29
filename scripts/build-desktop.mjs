@@ -1,7 +1,5 @@
-import { build } from 'esbuild';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
-import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -21,17 +19,7 @@ runNode('node_modules/typescript/bin/tsc', ['-p', 'tsconfig.client.json', '--noE
 runNode('node_modules/vite/bin/vite.js', ['build']);
 
 console.log('[2/4] 打包后端服务为 Electron 内嵌模块…');
-fs.mkdirSync(path.join(root, 'dist-electron'), { recursive: true });
-await build({
-  entryPoints: [path.join(root, 'server/app.ts')],
-  bundle: true,
-  packages: 'external',
-  platform: 'node',
-  format: 'esm',
-  target: 'node22',
-  outfile: path.join(root, 'dist-electron/server.mjs'),
-  logLevel: 'info',
-});
+runNode('scripts/bundle-server.mjs');
 
 console.log('[3/4] electron-builder 生成 Windows 安装包与便携版…');
 const env = {
@@ -41,6 +29,10 @@ const env = {
   ELECTRON_BUILDER_BINARIES_MIRROR:
     process.env.ELECTRON_BUILDER_BINARIES_MIRROR || 'https://npmmirror.com/mirrors/electron-builder-binaries/',
 };
-runNode('node_modules/electron-builder/cli.js', ['--win', '--x64', '--publish', 'never', '-c', 'electron-builder.yml']);
+execFileSync(process.execPath, [path.join(root, 'node_modules/electron-builder/cli.js'), '--win', '--x64', '--publish', 'never', '-c', 'electron-builder.yml'], {
+  stdio: 'inherit',
+  cwd: root,
+  env,
+});
 
 console.log('[4/4] 完成，产物位于 release/ 目录。');
